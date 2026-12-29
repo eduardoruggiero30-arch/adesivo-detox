@@ -1,0 +1,20 @@
+FOTOS DA PÁGINA
+Coloque aqui as fotos com estes nomes (.webp, .jpg ou .png). Elas substituem
+as ilustrações automaticamente, sem mexer no código.
+
+Galeria do topo (quadradas, 1200x1200):
+  produto-1   caixa/kit do produto
+  produto-2   adesivo aplicado na sola dos pés
+  produto-3   ingredientes (gengibre, carvão de bambu, folha)
+  produto-4   adesivo e sachê com medidas
+
+Seção "Você também termina o dia assim?" (16:10, 1200x750):
+  dor-pes      pessoa massageando os pés depois do trabalho
+  dor-acordar  pessoa acordando cansada
+  dor-pernas   pessoa com as pernas para cima no sofá
+
+Seção "O que é" (vertical, 800x920):
+  aplicacao    detalhe do adesivo/sachê ou da aplicação
+
+Dica: use fotos próprias ou do fornecedor com autorização. Comprima em
+https://squoosh.app (WebP, qualidade ~75) para a página carregar rápido.

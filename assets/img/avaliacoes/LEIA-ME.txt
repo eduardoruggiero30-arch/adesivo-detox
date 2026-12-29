@@ -1,0 +1,15 @@
+Coloque aqui as fotos enviadas pelos clientes, com estes nomes (pode ser .webp, .jpg ou .png):
+
+denise-santos  ->  Denise Santos
+nilcy-nascimento  ->  Nilcy Nascimento
+cristiane-oliveira  ->  Cristiane Oliveira
+simone-fernandes  ->  Simone Fernandes
+maria-do-carmo  ->  Maria do Carmo
+claudia-soares  ->  Cláudia Soares
+ilda-camargo  ->  Ilda Camargo
+lorena-bittencurt  ->  Lorena Bittencurt
+roberto-perini  ->  Roberto Perini
+jose-almeida  ->  Jose Almeida
+lucio-lopez  ->  Lúcio Lopez
+ailton-dos-santos  ->  Ailton dos Santos
+marcos-pereira  ->  Marcos Pereira

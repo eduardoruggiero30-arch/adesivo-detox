@@ -1,0 +1,7 @@
+{
+  "name": "adesivo-detox",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Loja Adesivo Detox — página de vendas, checkout próprio, Appmax e Supabase.",
+  "engines": { "node": ">=18" }
+}

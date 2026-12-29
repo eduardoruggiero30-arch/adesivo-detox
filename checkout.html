@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finalizar compra | Adesivo Detox</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0B4E14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4E14'/%3E%3Cpath d='M16 7c5 4 7 9 4 14-2 3-6 4-8 3 1-6 3-10 4-17z' fill='%23E9DFD0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+
+<header class="ck-top">
+  <div class="ck-wrap ck-top__in">
+    <a href="index.html" class="ck-logo" aria-label="Adesivo Detox, voltar à loja"><img src="assets/img/logo.webp" alt="Adesivo Detox" width="420" height="275"></a>
+    <span class="ck-safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pagamento<br>100% seguro</span></span>
+  </div>
+</header>
+
+<div class="ck-notice">Frete grátis apenas hoje · Compra postada no dia seguinte</div>
+
+<div class="ck-wrap ck-banner"><img src="assets/img/checkout-banner.webp" alt="Adesivo Detox: saúde renovada" width="1600" height="686" fetchpriority="high"></div>
+
+<main class="ck-wrap ck-grid">
+
+  <!-- RESUMO (mobile: recolhível no topo; desktop: coluna da direita) -->
+  <aside class="ck-sum" aria-label="Resumo do pedido">
+    <button type="button" class="ck-sum__toggle" data-sum-toggle aria-expanded="false">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7zM9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> <b>Ver resumo do pedido</b><i class="ck-chev" aria-hidden="true"></i></span>
+      <strong data-total></strong>
+    </button>
+    <div class="ck-sum__body" data-sum-body>
+      <div class="ck-item">
+        <span class="ck-item__img"><img data-kit-img alt="" width="200" height="200"><b data-kit-qtd-badge>1</b></span>
+        <span class="ck-item__info"><b data-kit-name></b><small data-kit-sub></small></span>
+        <span class="ck-item__price" data-kit-price></span>
+      </div>
+      <label class="ck-change">Trocar kit
+        <select data-kit-select aria-label="Trocar kit"></select>
+      </label>
+      <dl class="ck-lines">
+        <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
+        <div><dt>Frete</dt><dd class="ck-free">Grátis hoje</dd></div>
+        <div data-sum-extras></div>
+        <div class="ck-lines__total"><dt>Total</dt><dd data-total></dd></div>
+      </dl>
+    </div>
+  </aside>
+
+  <form class="ck-form" data-ck-form novalidate autocomplete="on">
+
+    <!-- 1. IDENTIFICAÇÃO -->
+    <section class="ck-card" aria-labelledby="s1">
+      <h2 id="s1"><span class="ck-n">1</span> Identificação</h2>
+      <p class="ck-hint">Usaremos seu e-mail e WhatsApp para enviar a confirmação e o rastreio.</p>
+      <div class="ck-f"><label for="nome">Nome completo</label><input id="nome" name="nome" autocomplete="name" required placeholder="Ex.: Maria da Silva"></div>
+      <div class="ck-f"><label for="email">E-mail</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="seuemail@exemplo.com"></div>
+      <div class="ck-row">
+        <div class="ck-f"><label for="tel">Celular / WhatsApp</label><input id="tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" required placeholder="(00) 00000-0000" data-mask="tel"></div>
+        <div class="ck-f"><label for="cpf">CPF</label><input id="cpf" name="cpf" inputmode="numeric" required placeholder="000.000.000-00" data-mask="cpf"></div>
+      </div>
+    </section>
+
+    <!-- 2. ENTREGA -->
+    <section class="ck-card" aria-labelledby="s2">
+      <h2 id="s2"><span class="ck-n">2</span> Entrega</h2>
+      <div class="ck-row ck-row--cep">
+        <div class="ck-f"><label for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" required placeholder="00000-000" data-mask="cep"></div>
+        <a class="ck-link" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei meu CEP</a>
+      </div>
+      <div class="ck-addr" data-addr hidden>
+        <div class="ck-f"><label for="rua">Endereço</label><input id="rua" name="rua" autocomplete="address-line1" required placeholder="Rua, avenida..."></div>
+        <div class="ck-row">
+          <div class="ck-f"><label for="num">Número</label><input id="num" name="numero" inputmode="numeric" required placeholder="Nº"></div>
+          <div class="ck-f"><label for="comp">Complemento</label><input id="comp" name="complemento" autocomplete="address-line2" placeholder="Apto, bloco..."></div>
+        </div>
+        <div class="ck-f"><label for="bairro">Bairro</label><input id="bairro" name="bairro" required></div>
+        <div class="ck-row ck-row--city">
+          <div class="ck-f"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" required></div>
+          <div class="ck-f"><label for="uf">Estado</label><select id="uf" name="uf" autocomplete="address-level1" required><option value="">UF</option></select></div>
+        </div>
+        <div class="ck-ship">
+          <span class="ck-radio is-on" aria-hidden="true"></span>
+          <span><b>Frete grátis apenas hoje</b><small>Postado no dia seguinte à compra, com código de rastreio</small></span>
+          <strong>Grátis</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAGAMENTO -->
+    <section class="ck-card ck-card--pay" aria-labelledby="s3">
+      <h2 id="s3" class="ck-payhead"><span class="ck-n">3</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pagamento</h2>
+      <div class="ck-tiles" role="radiogroup" aria-label="Forma de pagamento">
+        <label class="ck-tile"><input type="radio" name="metodo" value="pix" checked><span class="ck-tile__off" data-pix-off hidden></span><svg viewBox="0 0 40 24" aria-hidden="true"><g fill="#32BCAD" transform="translate(11 12) rotate(45)"><rect x="-5" y="-5" width="4.3" height="4.3" rx="1.2"/><rect x=".7" y="-5" width="4.3" height="4.3" rx="1.2"/><rect x="-5" y=".7" width="4.3" height="4.3" rx="1.2"/><rect x=".7" y=".7" width="4.3" height="4.3" rx="1.2"/></g><text x="27" y="15.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#32BCAD">pix</text></svg><span>Pix</span></label>
+        <label class="ck-tile"><input type="radio" name="metodo" value="cartao"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="currentColor"/><path d="M2.5 9.5h19" stroke="#fff" stroke-width="2"/><rect x="5" y="13.5" width="5" height="2" rx="1" fill="#fff"/></svg><span>Cartão de Crédito</span></label>
+      </div>
+      <div class="ck-paynote" data-pay="pix">Aprovação imediata. Ao finalizar, mostramos o QR Code e o código Pix copia e cola para você pagar no app do seu banco.</div>
+      <div class="ck-ccbox" data-pay="cartao" hidden>
+          <div class="ck-f ck-in"><label for="cc" class="ck-sr">Número do cartão</label><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="1.5"/></svg><input id="cc" name="cartao_numero" inputmode="numeric" autocomplete="cc-number" placeholder="Número do cartão" data-mask="cc"></div>
+          <div class="ck-f ck-in"><label for="ccname" class="ck-sr">Nome impresso no cartão</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 20a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input id="ccname" name="cartao_nome" autocomplete="cc-name" placeholder="Nome impresso no cartão"></div>
+          <div class="ck-row ck-row--cc">
+            <div class="ck-f ck-in"><label for="ccexp" class="ck-sr">Validade (MM/AA)</label><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="1.5"/></svg><input id="ccexp" name="cartao_validade" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/AA" data-mask="exp"></div>
+            <div class="ck-f ck-in"><label for="cvv" class="ck-sr">CVV</label><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><input id="cvv" name="cartao_cvv" inputmode="numeric" autocomplete="cc-csc" placeholder="CVV" maxlength="4"><span class="ck-q" title="Os 3 ou 4 números no verso do cartão">?</span></div>
+          </div>
+          <div class="ck-f ck-in ck-in--sel"><label for="parc">Parcelas</label><select id="parc" name="parcelas" data-parcelas></select></div>
+        </div>
+
+      <div class="ck-bumps" data-bumps-box hidden>
+        <p class="ck-bumps__t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9c-2-4-6-4-6-1.5S9 9 12 9zm0 0c2-4 6-4 6-1.5S15 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Adicione ao seu pedido:</p>
+        <div data-bumps></div>
+      </div>
+
+      <div class="ck-total"><span>Total</span><strong data-total></strong></div>
+      <button type="submit" class="ck-btn" data-submit>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span data-submit-txt>Finalizar compra</span>
+      </button>
+      <p class="ck-err" data-form-err role="alert" hidden></p>
+      <p class="ck-terms">Ao finalizar, você concorda com os <a href="termos-de-uso.html" target="_blank">Termos de uso</a> e a <a href="politica-de-privacidade.html" target="_blank">Política de privacidade</a>.</p>
+    </section>
+
+    <div class="ck-seals">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Dados protegidos</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Postado no dia seguinte</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 13.7-5.6M18 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>7 dias para desistir</span>
+    </div>
+  </form>
+</main>
+
+<!-- Resultado do pedido (Pix / boleto / cartão) -->
+<section class="ck-wrap ck-done" data-done hidden aria-live="polite">
+  <div class="ck-card ck-done__card">
+    <div class="ck-done__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 data-done-title>Pedido recebido!</h2>
+    <p data-done-txt></p>
+    <div data-done-pix hidden class="ck-pix">
+      <img data-pix-qr alt="QR Code Pix" width="220" height="220">
+      <textarea data-pix-code readonly rows="3" aria-label="Código Pix copia e cola"></textarea>
+      <button type="button" class="ck-btn ck-btn--sm" data-pix-copy>Copiar código Pix</button>
+    </div>
+    <a data-done-boleto class="ck-btn ck-btn--sm" target="_blank" rel="noopener" hidden>Abrir boleto</a>
+    <div class="ck-support">
+      <b>Importante:</b> mande uma mensagem para o nosso suporte para acompanhar sua compra:
+      <a href="https://wa.me/5521973526091" target="_blank" rel="noopener">(21) 97352-6091</a> ou
+      <a href="https://wa.me/5521975605337" target="_blank" rel="noopener">(21) 97560-5337</a>
+    </div>
+  </div>
+</section>
+
+<footer class="ck-foot">
+  <div class="ck-wrap">
+    <p class="ck-foot__k">Pagamento seguro</p>
+    <p class="ck-foot__t">Compra Segura via Appmax</p>
+    <p class="ck-foot__links"><a href="politica-da-loja.html">Trocas e entrega</a> · <a href="politica-de-privacidade.html">Privacidade</a> · <a href="termos-de-uso.html">Termos</a></p>
+    <p class="ck-foot__legal">© <span data-year>2026</span> Adesivo Detox<span data-cnpj></span></p>
+  </div>
+</footer>
+
+<div class="ck-toast" data-toast role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/checkout.js" defer></script>
+</body>
+</html>
