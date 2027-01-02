@@ -254,3 +254,24 @@ input::placeholder { color: #A2A9A3; }
 .ck-frete.is-on .ck-frete__r { border: 3px solid #4F86F7; box-shadow: inset 0 0 0 3px #fff; background: #4F86F7; }
 .ck-frete input:focus-visible ~ .ck-frete__r { box-shadow: 0 0 0 3px rgba(79,134,247,.35); }
 @media (max-width: 380px) { .ck-frete { gap: 10px; padding: 14px 12px 14px 14px; } .ck-frete__t b { font-size: 14.5px; } .ck-frete strong { font-size: 15px; } }
+
+/* ---------- Carregando (processando pedido) ---------- */
+.ck-load { position: fixed; inset: 0; z-index: 9999; background: rgba(255,255,255,.94); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.ck-load[hidden] { display: none; }
+.ck-load__box { text-align: center; max-width: 340px; width: 100%; }
+.ck-load__spin { display: block; width: 64px; height: 64px; margin: 0 auto 20px; border-radius: 50%; border: 6px solid #E3E8EF; border-top-color: #32BCAD; animation: ckspin .8s linear infinite; }
+.ck-load__t { font-size: 21px; font-weight: 800; color: #1F2937; margin: 0 0 6px; }
+.ck-load__s { font-size: 16px; color: #4B5563; margin: 0 0 18px; }
+.ck-load__bar { height: 6px; background: #E3E8EF; border-radius: 99px; overflow: hidden; }
+.ck-load__bar i { display: block; height: 100%; width: 40%; background: #32BCAD; border-radius: 99px; animation: ckbar 1.3s ease-in-out infinite; }
+.ck-load__w { font-size: 14px; color: #6B7280; margin: 14px 0 0; }
+body.is-loading { overflow: hidden; }
+@keyframes ckspin { to { transform: rotate(360deg); } }
+@keyframes ckbar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .ck-load__spin { animation-duration: 2s; } .ck-load__bar i { animation: none; width: 100%; } }
+
+/* ---------- Como pagar o Pix ---------- */
+.ck-pixhow { margin-top: 18px; text-align: left; background: #F0FBF9; border: 1px solid #BEE9E3; border-radius: 12px; padding: 14px 16px; }
+.ck-pixhow__t { font-weight: 800; font-size: 16px; margin: 0 0 6px; color: #1F2937; }
+.ck-pixhow ol { margin: 0 0 10px; padding-left: 22px; font-size: 16px; line-height: 1.55; color: #1F2937; }
+.ck-pixhow__ok { margin: 0; font-size: 15px; font-weight: 600; color: #0F766E; line-height: 1.5; }

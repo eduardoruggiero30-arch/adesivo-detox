@@ -306,6 +306,7 @@
     }
     if (window.adtTrack) window.adtTrack("AddPaymentInfo", { value: totals().total, currency: "BRL" });
     btn.disabled = true; $("[data-submit-txt]").textContent = "Processando...";
+    carregando(true, m === "cartao" ? "Validando seu cartão com segurança..." : "Gerando o seu código Pix...");
     var passo = m === "cartao" ? tokenizar(v) : Promise.resolve(null);
     passo.then(function (tk) {
       if (tk) payload.pagamento = { metodo: "cartao", token: tk, nome: v("cartao_nome"), parcelas: +v("parcelas") || 1 };
@@ -319,11 +320,19 @@
       })
       .catch(function (err) { fail(err.message || "Não foi possível concluir. Tente novamente."); })
       .then(function () {
+        carregando(false);
         btn.disabled = false; syncPay();
         /* limpa os dados do cartão da tela depois da tentativa */
         if (m === "cartao") ["cc", "cvv"].forEach(function (id) { $("#" + id).value = ""; });
       });
   });
+
+  /* ---------- Carregando ---------- */
+  function carregando(on, txt) {
+    var el = $("[data-loading]"); if (!el) return;
+    if (txt) $("[data-loading-txt]").textContent = txt;
+    el.hidden = !on; document.body.classList.toggle("is-loading", !!on);
+  }
 
   /* ---------- Appmax JS (IP + cartão tokenizado direto na Appmax) ---------- */
   var APX = { ip: "", espera: null };
@@ -373,6 +382,7 @@
           $("[data-done-title]").textContent = "Pagamento confirmado!";
           $("[data-done-txt]").textContent = "Recebemos o seu Pix. " + entregaMsg();
           $("[data-done-pix]").hidden = true;
+          $("[data-done-support]").hidden = false;
         }
       }).catch(function () {});
     }, 5000);
@@ -389,8 +399,10 @@
     var pedido = d.pedido ? " Pedido nº " + d.pedido + "." : "";
     if (m === "pix" && (d.pix_qrcode || d.pix_codigo)) {
       $("[data-done-title]").textContent = "Falta só pagar o Pix";
-      $("[data-done-txt]").textContent = "Escaneie o QR Code ou copie o código abaixo no app do seu banco." + pedido;
+      $("[data-done-txt]").textContent = "Copie o código abaixo e cole no app do seu banco para pagar." + pedido;
       $("[data-done-pix]").hidden = false;
+      /* sem aviso de WhatsApp enquanto o Pix não é pago: o pagamento é só pelo banco */
+      $("[data-done-support]").hidden = true;
       if (d.pix_qrcode) $("[data-pix-qr]").src = d.pix_qrcode; else $("[data-pix-qr]").hidden = true;
       $("[data-pix-code]").value = d.pix_codigo || "";
       pollPix(d);

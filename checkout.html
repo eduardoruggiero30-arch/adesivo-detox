@@ -158,15 +158,35 @@
       <img data-pix-qr alt="QR Code Pix" width="220" height="220">
       <textarea data-pix-code readonly rows="3" aria-label="Código Pix copia e cola"></textarea>
       <button type="button" class="ck-btn ck-btn--sm" data-pix-copy>Copiar código Pix</button>
+      <div class="ck-pixhow">
+        <p class="ck-pixhow__t">Como pagar:</p>
+        <ol>
+          <li>Toque em <b>Copiar código Pix</b>.</li>
+          <li>Abra o aplicativo do seu banco e entre na área <b>Pix</b>.</li>
+          <li>Escolha <b>Pix Copia e Cola</b>, cole o código e confirme.</li>
+        </ol>
+        <p class="ck-pixhow__ok">Pronto! Basta copiar e colar o código no app do seu banco. Assim que o pagamento for feito, esta tela confirma automaticamente.</p>
+      </div>
     </div>
     <a data-done-boleto class="ck-btn ck-btn--sm" target="_blank" rel="noopener" hidden>Abrir boleto</a>
-    <div class="ck-support">
+    <div class="ck-support" data-done-support>
       <b>Importante:</b> mande uma mensagem para o nosso suporte para acompanhar sua compra:
       <a href="https://wa.me/5521973526091" target="_blank" rel="noopener">(21) 97352-6091</a> ou
       <a href="https://wa.me/5521975605337" target="_blank" rel="noopener">(21) 97560-5337</a>
     </div>
   </div>
 </section>
+
+<!-- Carregando: processando o pedido -->
+<div class="ck-load" data-loading hidden role="status" aria-live="assertive">
+  <div class="ck-load__box">
+    <span class="ck-load__spin" aria-hidden="true"></span>
+    <p class="ck-load__t">Processando seu pedido...</p>
+    <p class="ck-load__s" data-loading-txt>Aguarde só um instante.</p>
+    <div class="ck-load__bar" aria-hidden="true"><i></i></div>
+    <p class="ck-load__w">Não feche nem atualize esta página.</p>
+  </div>
+</div>
 
 <footer class="ck-foot">
   <div class="ck-wrap">
