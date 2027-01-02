@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel | Adesivo Detox</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#0B3D12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B4E14'/%3E%3Cpath d='M16 7c5 4 7 9 4 14-2 3-6 4-8 3 1-6 3-10 4-17z' fill='%23E9DFD0'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/painel.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="pn-login" data-login hidden>
+  <form class="pn-login__card" data-login-form>
+    <img src="assets/img/logo.webp" alt="Adesivo Detox" width="420" height="275">
+    <h1>Painel da loja</h1>
+    <p>Acesso restrito. Digite a senha do painel.</p>
+    <label for="senha" class="pn-sr">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required>
+    <button type="submit" class="pn-btn pn-btn--full">Entrar</button>
+    <p class="pn-login__err" data-login-err hidden></p>
+  </form>
+</section>
+
+<!-- APP -->
+<div class="pn-app" data-app hidden>
+  <header class="pn-top">
+    <div class="pn-top__in">
+      <div class="pn-brand"><img src="assets/img/logo.webp" alt="" width="420" height="275"><span>Painel</span></div>
+      <div class="pn-live" title="Pessoas com a loja aberta no último minuto">
+        <span class="pn-live__dot"></span><b data-live>0</b><span>ao vivo agora</span><small data-live-ck></small>
+      </div>
+      <div class="pn-top__act">
+        <span class="pn-upd" data-upd></span>
+        <button class="pn-icon" type="button" data-refresh title="Atualizar"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="pn-icon" type="button" data-logout title="Sair"><svg viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="pn-demo" data-demo hidden>Modo demonstração: dados fictícios, só para ver o visual. No site publicado, o painel mostra os pedidos reais.</div>
+
+  <main class="pn-main">
+    <div class="pn-head">
+      <div>
+        <h1>Visão geral</h1>
+        <p data-period-label></p>
+      </div>
+      <div class="pn-chips" role="tablist" data-periods>
+        <button type="button" data-p="hoje">Hoje</button>
+        <button type="button" data-p="ontem">Ontem</button>
+        <button type="button" data-p="7">7 dias</button>
+        <button type="button" data-p="30" class="is-on">30 dias</button>
+        <button type="button" data-p="tudo">Tudo</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <section class="pn-kpis" data-kpis></section>
+
+    <!-- Gráficos -->
+    <section class="pn-grid2">
+      <article class="pn-card pn-chart">
+        <div class="pn-card__h"><h2>Faturamento por dia</h2><span class="pn-muted" data-chart-sum></span></div>
+        <div class="pn-bars" data-chart></div>
+      </article>
+      <article class="pn-card">
+        <div class="pn-card__h"><h2>Vendas por kit</h2><span class="pn-muted">pedidos pagos</span></div>
+        <div data-kits></div>
+        <div class="pn-split">
+          <div><h3>Forma de pagamento</h3><div data-metodos></div></div>
+          <div><h3>Ofertas extras</h3><div data-bumps></div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Pedidos -->
+    <section class="pn-card pn-orders">
+      <div class="pn-card__h pn-orders__h">
+        <h2>Pedidos</h2>
+        <div class="pn-tools">
+          <label class="pn-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="Buscar nome, CPF, e-mail, cidade, nº do pedido" data-search></label>
+          <button type="button" class="pn-btn pn-btn--ghost" data-csv><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Exportar planilha</button>
+        </div>
+      </div>
+      <div class="pn-tabs" data-tabs></div>
+      <div class="pn-table-wrap">
+        <table class="pn-table">
+          <thead><tr>
+            <th class="c-chk">Enviado</th><th>Data e hora</th><th>Cliente</th><th>CPF</th><th>Contato</th><th>Endereço de entrega</th><th>Pedido</th><th>Pagamento</th><th class="c-num">Valor</th><th>Status</th>
+          </tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+      </div>
+      <div class="pn-cards" data-cards></div>
+      <p class="pn-empty" data-empty hidden>Nenhum pedido encontrado neste filtro.</p>
+    </section>
+  </main>
+</div>
+
+<!-- Detalhe do pedido -->
+<div class="pn-drawer" data-drawer hidden>
+  <div class="pn-drawer__bg" data-close></div>
+  <aside class="pn-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="dr-t">
+    <button class="pn-icon pn-drawer__x" type="button" data-close title="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <div data-drawer-body></div>
+  </aside>
+</div>
+
+<div class="pn-toast" data-toast role="status"></div>
+
+<script src="js/painel.js" defer></script>
+</body>
+</html>
