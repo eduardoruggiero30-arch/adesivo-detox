@@ -172,6 +172,73 @@
     }).catch(function () { showAddr(); toast("Não foi possível buscar o CEP. Preencha o endereço."); });
   });
 
+  /* ---------- Etapas: só libera a próxima com a anterior correta ---------- */
+  var STEPS = $$("[data-step]");
+  function stepEl(n) { return $('[data-step="' + n + '"]'); }
+  function aberta() { var s = STEPS.filter(function (x) { return !x.classList.contains("is-locked") && !x.classList.contains("is-done"); })[0]; return s ? +s.getAttribute("data-step") : 3; }
+  function validarEtapa(n) {
+    var el = stepEl(n), first = null;
+    if (n === 2) {
+      if (dig(cepIn.value).length === 8) showAddr();
+      if (addr.hidden) { check(cepIn, true); return cepIn; }
+    }
+    $$("input[name], select[name]", el).forEach(function (i) {
+      if (!RULES[i.name] || CARD.indexOf(i.name) > -1) return;
+      if (!check(i, true) && !first) first = i;
+    });
+    return first;
+  }
+  function resumo(n) {
+    var v = function (id) { return ($("#" + id).value || "").trim(); };
+    if (n === 1) return "<b>" + esc(v("nome")) + "</b><br>" + esc(v("email")) + "<br>" + esc(v("tel")) + " · CPF " + esc(v("cpf"));
+    return "<b>" + esc(v("rua") + ", " + v("num")) + "</b>" + (v("comp") ? " · " + esc(v("comp")) : "") + "<br>" + esc(v("bairro") + " · " + v("cidade") + "/" + v("uf")) + " · CEP " + esc(v("cep"));
+  }
+  function mostrar(n) {
+    STEPS.forEach(function (el) {
+      var i = +el.getAttribute("data-step");
+      el.classList.toggle("is-locked", i > n);
+      if (i >= n) el.classList.remove("is-done");
+      var lk = $("[data-lock]", el); if (lk) lk.hidden = i <= n;
+      var sm = $("[data-sum]", el); if (sm && i >= n) sm.hidden = true;
+    });
+  }
+  function avancar(n) {
+    var el = stepEl(n), err = $("[data-step-err]", el), first = validarEtapa(n);
+    if (first) {
+      err.textContent = "Preencha corretamente os campos em vermelho para continuar.";
+      err.hidden = false;
+      first.focus(); first.scrollIntoView({ block: "center", behavior: "smooth" });
+      return false;
+    }
+    err.hidden = true;
+    el.classList.add("is-done");
+    var sm = $("[data-sum]", el); $("[data-sum-txt]", sm).innerHTML = resumo(n); sm.hidden = false;
+    mostrar(n + 1); el.classList.add("is-done"); sm.hidden = false;
+    for (var k = 1; k < n; k++) { stepEl(k).classList.add("is-done"); $("[data-sum]", stepEl(k)).hidden = false; }
+    var nx = stepEl(n + 1);
+    setTimeout(function () {
+      nx.scrollIntoView({ block: "start", behavior: "smooth" });
+      var f = $("input:not([type=radio]):not([type=checkbox])", $(".ck-step__body", nx));
+      if (f && n + 1 === 2 && !f.value) f.focus({ preventScroll: true });
+    }, 60);
+    return true;
+  }
+  $$("[data-next]").forEach(function (b) { b.addEventListener("click", function () { avancar(+b.getAttribute("data-next")); }); });
+  $$("[data-edit]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = +b.closest("[data-step]").getAttribute("data-step");
+      mostrar(n);
+      for (var k = 1; k < n; k++) stepEl(k).classList.add("is-done");
+      stepEl(n).scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+  });
+  /* corrigiu o campo? some o aviso vermelho da etapa */
+  STEPS.forEach(function (el) {
+    el.addEventListener("input", function () {
+      var err = $("[data-step-err]", el); if (err && !err.hidden && !$(".ck-f.is-err", el)) err.hidden = true;
+    });
+  });
+
   /* ---------- Forma de pagamento ---------- */
   function metodo() { return ($('input[name="metodo"]:checked') || {}).value || "cartao"; }
   function syncPay() {
@@ -188,6 +255,8 @@
   function fail(msg) { errBox.textContent = msg; errBox.hidden = false; }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); errBox.hidden = true;
+    var cur = aberta();
+    if (cur < 3) { avancar(cur); return; } /* Enter nas etapas 1 e 2 = Continuar */
     if (dig(cepIn.value).length === 8) showAddr();
     var m = metodo(), first = null;
     $$("input[name], select[name]", form).forEach(function (i) {

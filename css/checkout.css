@@ -217,3 +217,22 @@ input::placeholder { color: #A2A9A3; }
 .ck-bump__tag { font-size: 10.5px; padding: 2px 7px; letter-spacing: .04em; line-height: 1.5; white-space: nowrap; border-radius: 5px; }
 .ck-bump__info b { font-size: 16px; }
 @media (max-width: 360px) { .ck-bump__tag { font-size: 10px; } }
+
+/* ---------- Etapas (1 → 2 → 3) ---------- */
+.ck-step { transition: opacity .2s; }
+.ck-step.is-locked { opacity: .55; }
+.ck-step.is-locked .ck-step__body, .ck-step.is-done .ck-step__body { display: none; }
+.ck-step.is-locked .ck-n { background: #A9B3AA; }
+.ck-step.is-done .ck-n { background: var(--ok); font-size: 0; }
+.ck-step.is-done .ck-n::after { content: ""; width: 6px; height: 11px; margin-top: -2px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.ck-step.is-done h2 { margin-bottom: 8px; }
+.ck-lock { margin: 0; color: var(--mut); font-size: 14.5px; }
+.ck-card--pay .ck-lock { padding-bottom: 4px; }
+.ck-stepsum { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 14.5px; color: var(--txt); line-height: 1.45; }
+.ck-stepsum span { min-width: 0; overflow-wrap: anywhere; }
+.ck-edit { flex: none; border: 0; background: none; padding: 2px 0; color: var(--act); font: 700 14.5px var(--sans); text-decoration: underline; cursor: pointer; }
+.ck-btn--next { margin-top: 18px; min-height: 54px; font-size: 16px; background: var(--act); box-shadow: 0 8px 20px rgba(21,128,31,.25); }
+.ck-btn--next:hover { background: var(--act-d); }
+.ck-err[data-step-err] { font-weight: 600; }
+.ck-f.is-err label { color: var(--err); }
+.ck-f .ck-msg { color: var(--err); font-weight: 600; }
