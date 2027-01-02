@@ -148,7 +148,7 @@ button { font: inherit; }
 .pn-st { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 .pn-st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .st-pago { background: var(--g1); color: var(--g8); }
-.st-aguardando_pagamento { background: var(--amb-l); color: var(--amb); }
+.st-aguardando_pagamento, .st-em_analise { background: var(--amb-l); color: var(--amb); }
 .st-iniciado { background: #EEF2EF; color: var(--mut); }
 .st-recusado, .st-cancelado { background: var(--red-l); color: var(--red); }
 .st-estornado { background: var(--pur-l); color: var(--pur); }

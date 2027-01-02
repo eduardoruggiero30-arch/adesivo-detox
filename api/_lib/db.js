@@ -26,7 +26,7 @@ module.exports = {
   atualizarPorAppmax: (orderId, p) => req("PATCH", "pedidos?appmax_order_id=eq." + encodeURIComponent(orderId), Object.assign({ atualizado_em: new Date().toISOString() }, p)),
   buscarPedido: async (id) => {
     if (!ativo()) return null;
-    const r = await fetch(URL_ + "/rest/v1/pedidos?select=id,status,metodo,total&id=eq." + encodeURIComponent(id), { headers: { apikey: KEY, Authorization: "Bearer " + KEY } });
+    const r = await fetch(URL_ + "/rest/v1/pedidos?select=id,status,metodo,total,appmax_order_id,atualizado_em&id=eq." + encodeURIComponent(id), { headers: { apikey: KEY, Authorization: "Bearer " + KEY } });
     const d = await r.json().catch(() => []);
     return Array.isArray(d) ? d[0] : null;
   }

@@ -10,7 +10,7 @@
   var KITS = { kit5: "Kit 5 Adesivos", kit10: "Kit 10 Adesivos", kit20: "Kit 20 Adesivos", kit30: "Kit 30 Adesivos" };
   var KIT_ORD = ["kit5", "kit10", "kit20", "kit30"];
   var BUMPS = { adesivos10: "+10 Adesivos", envio: "Envio Priorizado" };
-  var ST = { pago: "Pago", aguardando_pagamento: "Aguardando", iniciado: "Não finalizado", recusado: "Recusado", cancelado: "Cancelado", estornado: "Estornado" };
+  var ST = { pago: "Pago", aguardando_pagamento: "Aguardando", em_analise: "Em análise", iniciado: "Não finalizado", recusado: "Recusado", cancelado: "Cancelado", estornado: "Estornado" };
   var local = /^(localhost|127\.|192\.168\.)/.test(location.hostname);
   var DEMO = local && /[?&]demo=1/.test(location.search);
 
@@ -196,7 +196,7 @@
     ["todos", "Todos", function (p) { return p.status !== "iniciado"; }],
     ["enviar", "A enviar", function (p) { return pago(p) && !p.enviado; }],
     ["enviados", "Enviados", function (p) { return pago(p) && p.enviado; }],
-    ["aguardando", "Aguardando pagamento", function (p) { return p.status === "aguardando_pagamento"; }],
+    ["aguardando", "Aguardando pagamento", function (p) { return p.status === "aguardando_pagamento" || p.status === "em_analise"; }],
     ["recusados", "Recusados / cancelados", function (p) { return /recusado|cancelado|estornado/.test(p.status); }],
     ["abandonados", "Não finalizados", function (p) { return p.status === "iniciado"; }]
   ];

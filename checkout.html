@@ -129,6 +129,12 @@
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 13.7-5.6M18 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>7 dias para desistir</span>
     </div>
   </form>
+  <!-- Appmax JS: coleta de IP (obrigatória) e tokenização do cartão direto na Appmax -->
+  <form data-appmax-customer hidden></form>
+  <form data-appmax-checkout data-apx-card hidden aria-hidden="true">
+    <input type="hidden" name="card-number"><input type="hidden" name="card-holder-name">
+    <input type="hidden" name="exp-month"><input type="hidden" name="exp-year"><input type="hidden" name="cvv">
+  </form>
 </main>
 
 <!-- Resultado do pedido (Pix / boleto / cartão) -->
@@ -165,6 +171,7 @@
 <script src="js/config.js"></script>
 <script src="js/pixel.js"></script>
 <script src="js/presenca.js" defer></script>
+<script src="https://scripts.appmax.com.br/appmax.min.js" defer></script>
 <script src="js/checkout.js" defer></script>
 </body>
 </html>

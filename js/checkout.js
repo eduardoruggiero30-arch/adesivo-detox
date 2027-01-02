@@ -78,15 +78,26 @@
   }
 
   /* ---------- Parcelas ---------- */
+  var PARC = {};
   function renderParcelas(valor) {
     valor = valor || kit.preco;
-    var max = Math.max(1, L.parcelasMax || 1), sj = Math.max(1, L.parcelasSemJuros || 1), h = "";
+    var selEl = $("[data-parcelas]"), atual = +selEl.value || 1;
+    var max = Math.max(1, L.parcelasMax || 1), sj = Math.max(1, L.parcelasSemJuros || 1), h = "", tab = PARC[valor];
     for (var n = 1; n <= max; n++) {
-      h += '<option value="' + n + '">' + (n <= sj
-        ? n + "x de " + brl(Math.round(valor / n * 100) / 100) + " sem juros"
-        : n + "x (com juros da operadora)") + "</option>";
+      var tot = tab && tab[n];
+      if (tab && !tot) continue;
+      h += '<option value="' + n + '">' + (tot
+        ? n + "x de " + brl(Math.round(tot / n * 100) / 100) + (tot <= valor + 0.001 ? " sem juros" : " (total " + brl(tot) + ")")
+        : n <= sj ? n + "x de " + brl(Math.round(valor / n * 100) / 100) + " sem juros" : n + "x (com juros da operadora)") + "</option>";
     }
-    $("[data-parcelas]").innerHTML = h;
+    selEl.innerHTML = h;
+    if (atual && selEl.querySelector('option[value="' + atual + '"]')) selEl.value = atual;
+    if (!tab && L.checkoutApi && !PARC["p" + valor]) {
+      PARC["p" + valor] = 1;
+      fetch(L.checkoutApi + "?parcelas=" + valor).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.ok && d.parcelas) { PARC[valor] = d.parcelas; if (totals().sub === valor) renderParcelas(valor); }
+      }).catch(function () {});
+    }
   }
 
   /* ---------- Estados ---------- */
@@ -202,13 +213,18 @@
       utm: window.adtUtm ? window.adtUtm() : null,
       pagamento: { metodo: m }
     };
-    if (m === "cartao") {
-      var ex = v("cartao_validade").split("/");
-      payload.pagamento.cartao = { numero: dig(v("cartao_numero")), nome: v("cartao_nome"), mes: ex[0], ano: "20" + ex[1], cvv: v("cartao_cvv"), parcelas: +v("parcelas") || 1 };
+    payload.ip = APX.ip || "";
+    if (m === "cartao" && !(L.appmaxExternalId && window.AppmaxScripts)) {
+      fail("O pagamento com cartão está indisponível no momento. Escolha o Pix para concluir a sua compra.");
+      return;
     }
     if (window.adtTrack) window.adtTrack("AddPaymentInfo", { value: totals().total, currency: "BRL" });
     btn.disabled = true; $("[data-submit-txt]").textContent = "Processando...";
-    fetch(L.checkoutApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    var passo = m === "cartao" ? tokenizar(v) : Promise.resolve(null);
+    passo.then(function (tk) {
+      if (tk) payload.pagamento = { metodo: "cartao", token: tk, nome: v("cartao_nome"), parcelas: +v("parcelas") || 1 };
+      return fetch(L.checkoutApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         var d = res.d || {};
@@ -216,10 +232,45 @@
         done(m, d);
       })
       .catch(function (err) { fail(err.message || "Não foi possível concluir. Tente novamente."); })
-      .then(function () { btn.disabled = false; syncPay(); });
-    /* limpa os dados do cartão da tela logo após o envio */
-    if (m === "cartao") ["cc", "cvv"].forEach(function (id) { $("#" + id).value = ""; });
+      .then(function () {
+        btn.disabled = false; syncPay();
+        /* limpa os dados do cartão da tela depois da tentativa */
+        if (m === "cartao") ["cc", "cvv"].forEach(function (id) { $("#" + id).value = ""; });
+      });
   });
+
+  /* ---------- Appmax JS (IP + cartão tokenizado direto na Appmax) ---------- */
+  var APX = { ip: "", espera: null };
+  var apxForm = $("[data-apx-card]");
+  apxForm.addEventListener("submit", function (e) { e.preventDefault(); });
+  function limparApx() { $$("input", apxForm).forEach(function (i) { i.value = ""; }); }
+  function tokenizar(v) {
+    return new Promise(function (ok, no) {
+      var ex = v("cartao_validade").split("/");
+      apxForm.elements["card-number"].value = dig(v("cartao_numero"));
+      apxForm.elements["card-holder-name"].value = v("cartao_nome");
+      apxForm.elements["exp-month"].value = ex[0];
+      apxForm.elements["exp-year"].value = ex[1];
+      apxForm.elements["cvv"].value = v("cartao_cvv");
+      var t = setTimeout(function () { APX.espera = null; limparApx(); no(new Error("Não foi possível validar o cartão. Tente novamente ou pague com Pix.")); }, 30000);
+      APX.espera = {
+        ok: function (tk) { clearTimeout(t); APX.espera = null; limparApx(); ok(tk); },
+        no: function () { clearTimeout(t); APX.espera = null; limparApx(); no(new Error("Não foi possível validar o cartão. Confira número, validade e CVV.")); }
+      };
+      if (apxForm.requestSubmit) apxForm.requestSubmit(); else apxForm.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+    });
+  }
+  function iniciarApx() {
+    if (!window.AppmaxScripts) return;
+    var op = {
+      onIp: function (d) { APX.ip = (d && d.ip) || ""; },
+      onTokenize: function (d) { var tk = d && (d.token || d); if (APX.espera) APX.espera.ok(String(tk)); },
+      onError: function (err) { if (err && err.stage === "tokenize" && APX.espera) APX.espera.no(); }
+    };
+    if (L.appmaxExternalId) op.externalId = L.appmaxExternalId;
+    try { window.AppmaxScripts.init(op); } catch (e) {}
+  }
+  if (window.AppmaxScripts) iniciarApx(); else window.addEventListener("load", iniciarApx);
 
   /* ---------- Tela final ---------- */
   function purchase(d) {
@@ -259,6 +310,10 @@
       $("[data-done-title]").textContent = "Boleto gerado!";
       $("[data-done-txt]").textContent = "Pague até o vencimento. Após a compensação, seu pedido é postado." + pedido;
       var a = $("[data-done-boleto]"); a.href = d.boleto_url; a.hidden = false;
+    } else if (m === "cartao" && d.status && d.status !== "pago") {
+      purchase(d);
+      $("[data-done-title]").textContent = "Pagamento em análise";
+      $("[data-done-txt]").textContent = "Seu cartão foi autorizado e o pagamento está em análise de segurança, o que costuma levar poucos minutos. Assim que for aprovado, seu pedido é postado." + pedido;
     } else {
       purchase(d);
       $("[data-done-title]").textContent = "Compra confirmada!";
@@ -271,6 +326,8 @@
   $("[data-year]").textContent = new Date().getFullYear();
   if (L.cnpj) $("[data-cnpj]").textContent = " · CNPJ " + L.cnpj;
 
+  /* sem External ID da Appmax o cartão fica oculto (só Pix) */
+  if (!L.appmaxExternalId) { var ct = $('input[name="metodo"][value="cartao"]'); if (ct) { ct.closest(".ck-tile").hidden = true; } }
   renderKit(); syncPay();
   if (window.adtTrack) window.adtTrack("InitiateCheckout", { value: kit.preco, currency: "BRL", content_ids: [kit.id], content_type: "product", num_items: 1 });
 })();

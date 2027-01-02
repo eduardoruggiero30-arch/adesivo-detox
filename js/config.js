@@ -77,6 +77,8 @@ window.LOJA = {
   metaPixelId: "",
   parcelasMax: 12,
   parcelasSemJuros: 1,
+  //  appmaxExternalId -> "External ID" da loja (painel Appmax > Aplicativos > API > Credenciais). Necessário para cartão.
+  appmaxExternalId: "30705195-917d-4c8d-bdbf-f5913c310817",
   //  descontoPix -> % de desconto no Pix (ex.: 5). 0 = sem desconto e sem selo "% OFF".
   descontoPix: 0,
   //  bumps -> ofertas extras "Adicione ao seu pedido" no checkout (preço somado ao total).
