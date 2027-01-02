@@ -30,6 +30,9 @@
   var nPed = function (p) { return "#" + String(p.id || "").replace(/-/g, "").slice(0, 6).toUpperCase(); };
   var wa = function (p) { var t = soNum(p.telefone); if (!t) return ""; if (t.length <= 11) t = "55" + t; return "https://wa.me/" + t + "?text=" + encodeURIComponent("Olá, " + (p.nome || "").split(" ")[0] + "! Aqui é da Adesivo Detox, sobre o seu pedido " + nPed(p) + "."); };
   var endereco = function (p) { return [p.rua && (p.rua + ", " + (p.numero || "s/n")), p.complemento, p.bairro].filter(Boolean).join(" · "); };
+  var endHtml = function (p) {
+    return [p.rua && esc(p.rua + ", " + (p.numero || "s/n")), p.complemento && '<mark class="pn-comp">' + esc(p.complemento) + "</mark>", p.bairro && esc(p.bairro)].filter(Boolean).join(" · ");
+  };
   var cidade = function (p) { return [p.cidade, p.uf].filter(Boolean).join(" / ") + (p.cep ? " · CEP " + fCep(p.cep) : ""); };
   var pago = function (p) { return p.status === "pago"; };
 
@@ -239,7 +242,7 @@
       "<td><b>" + esc(p.nome) + '</b><span class="pn-sub">' + esc(p.email) + "</span></td>" +
       '<td class="pn-nowrap">' + esc(fCpf(p.cpf)) + "</td>" +
       '<td class="pn-nowrap">' + (w ? '<a class="pn-wa" href="' + w + '" target="_blank" rel="noopener">' + ICON.wa + esc(fTel(p.telefone)) + "</a>" : "—") + "</td>" +
-      '<td class="pn-addr">' + esc(endereco(p)) + '<span class="pn-sub">' + esc(cidade(p)) + "</span></td>" +
+      '<td class="pn-addr">' + endHtml(p) + '<span class="pn-sub">' + esc(cidade(p)) + "</span></td>" +
       "<td>" + itens(p) + "</td>" +
       "<td>" + metodo(p) + "</td>" +
       '<td class="c-num"><span class="pn-money">' + brl(p.total) + "</span></td>" +
@@ -251,7 +254,7 @@
       '<div class="pn-oc__top"><span class="pn-sub">' + fData(p.criado_em) + " às " + fHora(p.criado_em) + " · " + nPed(p) + "</span>" + statusTag(p) + "</div>" +
       '<div class="pn-oc__b"><b style="font-size:16px">' + esc(p.nome) + "</b>" +
       '<span class="pn-sub">CPF ' + esc(fCpf(p.cpf)) + " · " + esc(p.email) + "</span>" +
-      "<span>" + esc(endereco(p)) + '<span class="pn-sub">' + esc(cidade(p)) + "</span></span>" +
+      "<span>" + endHtml(p) + '<span class="pn-sub">' + esc(cidade(p)) + "</span></span>" +
       "<div>" + itens(p) + "</div></div>" +
       '<div class="pn-oc__row">' + check(p) + (w ? '<a class="pn-wa" href="' + w + '" target="_blank" rel="noopener">' + ICON.wa + esc(fTel(p.telefone)) + "</a>" : "") + metodo(p) + '<span class="pn-money">' + brl(p.total) + "</span></div></div>";
   }
