@@ -9,6 +9,8 @@
   var TZ = "America/Sao_Paulo";
   var KITS = { kit5: "Kit 5 Adesivos", kit10: "Kit 10 Adesivos", kit20: "Kit 20 Adesivos", kit30: "Kit 30 Adesivos" };
   var KIT_ORD = ["kit5", "kit10", "kit20", "kit30"];
+  var FRETES = { regular: "Envio Regular (3 a 7 dias)", retirada: "Retirada no Galpão - Paracambi", expresso: "Envio Expresso (24 horas)" };
+  var freteTxt = function (p) { return (FRETES[p.frete] || FRETES.regular) + " · " + (+p.frete_valor ? brl(p.frete_valor) : "Grátis"); };
   var BUMPS = { adesivos10: "+10 Adesivos", envio: "Envio Priorizado" };
   var ST = { pago: "Pago", aguardando_pagamento: "Aguardando", em_analise: "Em análise", iniciado: "Não finalizado", recusado: "Recusado", cancelado: "Cancelado", estornado: "Estornado" };
   var local = /^(localhost|127\.|192\.168\.)/.test(location.hostname);
@@ -231,7 +233,8 @@
       ' title="' + (pago(p) ? (p.enviado ? "Enviado em " + (p.enviado_em ? fData(p.enviado_em) + " " + fHora(p.enviado_em) : "") + ". Clique para desmarcar." : "Marcar como enviado") : "Só pedidos pagos podem ser enviados") + '" aria-label="Enviado"></button>';
   }
   function itens(p) {
-    return "<b>" + esc(KITS[p.kit] || p.kit) + "</b>" + (p.extras || []).map(function (x) { return '<span class="pn-tag">' + esc(BUMPS[x] || x) + "</span>"; }).join("");
+    var fr = p.frete === "retirada" ? '<span class="pn-tag pn-tag--ret">Retirada no galpão</span>' : p.frete === "expresso" ? '<span class="pn-tag pn-tag--exp">Expresso 24h</span>' : "";
+    return "<b>" + esc(KITS[p.kit] || p.kit) + "</b>" + fr + (p.extras || []).map(function (x) { return '<span class="pn-tag">' + esc(BUMPS[x] || x) + "</span>"; }).join("");
   }
   function metodo(p) { return '<span class="pn-met' + (p.metodo === "pix" ? "" : " is-cc") + '"><i></i>' + (p.metodo === "pix" ? "Pix" : "Cartão") + "</span>"; }
   function linha(p) {
@@ -297,7 +300,7 @@
         '<div class="pn-dr__act">' + (w ? '<a class="pn-btn" style="background:#16A34A" href="' + w + '" target="_blank" rel="noopener">' + ICON.wa + "Chamar no WhatsApp</a>" : "") +
         '<button type="button" class="pn-btn pn-btn--ghost" data-copy="' + esc(p.nome + "\n" + end + "\nCPF " + fCpf(p.cpf) + "\nTel " + fTel(p.telefone)) + '">Copiar dados de envio</button></div></div>' +
       '<div class="pn-dr__sec"><h3>Endereço de entrega</h3><div style="white-space:pre-line;font-weight:600;color:var(--ink)">' + esc(end || "—") + "</div></div>" +
-      '<div class="pn-dr__sec"><h3>Pedido</h3>' + dl([["Produto", esc(KITS[p.kit] || p.kit)], ["Extras", esc(extras || "Nenhum")], ["Pagamento", p.metodo === "pix" ? "Pix" : "Cartão de crédito"], ["Subtotal", p.subtotal != null ? brl(p.subtotal) : ""], ["Desconto", +p.desconto ? "− " + brl(p.desconto) : ""], ["Frete", "Grátis"], ["Nº Appmax", esc(p.appmax_order_id || "")]]) +
+      '<div class="pn-dr__sec"><h3>Pedido</h3>' + dl([["Produto", esc(KITS[p.kit] || p.kit)], ["Extras", esc(extras || "Nenhum")], ["Pagamento", p.metodo === "pix" ? "Pix" : "Cartão de crédito"], ["Subtotal", p.subtotal != null ? brl(p.subtotal) : ""], ["Desconto", +p.desconto ? "− " + brl(p.desconto) : ""], ["Frete", esc(freteTxt(p))], ["Nº Appmax", esc(p.appmax_order_id || "")]]) +
         '<div class="pn-dr__tot"><span>Total</span><span>' + brl(p.total) + "</span></div></div>" +
       '<div class="pn-dr__sec"><h3>Anotação interna</h3><textarea data-obs="' + esc(p.id) + '" maxlength="500" placeholder="Ex.: código de rastreio, combinado com a cliente...">' + esc(p.observacao || "") + '</textarea><div class="pn-dr__act"><button type="button" class="pn-btn" data-obs-save="' + esc(p.id) + '">Salvar anotação</button></div></div>' +
       '<div class="pn-dr__sec"><h3>Origem da venda</h3>' + (Object.keys(u).length ? dl([["Fonte", esc(u.utm_source)], ["Mídia", esc(u.utm_medium)], ["Campanha", esc(u.utm_campaign)], ["Conjunto", esc(u.utm_content)], ["Anúncio", esc(u.utm_term)]]) : '<span class="pn-muted">Acesso direto (sem UTM)</span>') + "</div>";
@@ -318,11 +321,11 @@
   $("[data-csv]").addEventListener("click", function () {
     var L = state.lista || [];
     if (!L.length) return toast("Nada para exportar neste filtro");
-    var cab = ["Pedido", "Data", "Hora", "Status", "Enviado", "Nome", "CPF", "E-mail", "Telefone", "CEP", "Rua", "Número", "Complemento", "Bairro", "Cidade", "UF", "Kit", "Extras", "Pagamento", "Total", "Anotação", "Fonte"];
+    var cab = ["Pedido", "Data", "Hora", "Status", "Enviado", "Nome", "CPF", "E-mail", "Telefone", "CEP", "Rua", "Número", "Complemento", "Bairro", "Cidade", "UF", "Kit", "Extras", "Pagamento", "Frete", "Total", "Anotação", "Fonte"];
     var q = function (v) { v = String(v == null ? "" : v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     var linhas = L.map(function (p) {
       return [nPed(p), fData(p.criado_em), fHora(p.criado_em), ST[p.status] || p.status, p.enviado ? "Sim" : "Não", p.nome, fCpf(p.cpf), p.email, fTel(p.telefone), fCep(p.cep), p.rua, p.numero, p.complemento, p.bairro, p.cidade, p.uf,
-        KITS[p.kit] || p.kit, (p.extras || []).map(function (x) { return BUMPS[x] || x; }).join(" + "), p.metodo === "pix" ? "Pix" : "Cartão", (+p.total || 0).toFixed(2).replace(".", ","), p.observacao, (p.utm || {}).utm_source].map(q).join(";");
+        KITS[p.kit] || p.kit, (p.extras || []).map(function (x) { return BUMPS[x] || x; }).join(" + "), p.metodo === "pix" ? "Pix" : "Cartão", freteTxt(p), (+p.total || 0).toFixed(2).replace(".", ","), p.observacao, (p.utm || {}).utm_source].map(q).join(";");
     });
     var blob = new Blob(["\ufeff" + cab.join(";") + "\n" + linhas.join("\n")], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pedidos-adesivo-detox-" + dia(new Date()) + ".csv"; a.click();
@@ -352,6 +355,7 @@
         var c = cid[Math.floor(rnd() * cid.length)], t = Date.now() - Math.floor(rnd() * rnd() * 30 * 864e5);
         list.push({ id: (Math.floor(rnd() * 4e9) + 1e9).toString(16).slice(0, 8) + "-d3m0-4000-8000-" + ("00000000000" + i).slice(-12), criado_em: new Date(t).toISOString(), status: st, metodo: rnd() < .65 ? "pix" : "cartao", kit: k, extras: ex, subtotal: tot, desconto: 0, total: +tot.toFixed(2),
           nome: nomes[i % nomes.length], email: "exemplo" + i + "@email.com", telefone: "2199999" + ("0000" + i).slice(-4), cpf: "000000000" + ("00" + i).slice(-2), cep: "20040002", rua: "Rua de Exemplo", numero: String(10 + i), complemento: i % 3 ? "" : "Apto 101", bairro: "Centro", cidade: c[0], uf: c[1],
+          frete: ["regular", "regular", "regular", "retirada", "expresso"][i % 5], frete_valor: i % 5 === 4 ? 19.9 : 0,
           enviado: st === "pago" && t < Date.now() - 2 * 864e5, enviado_em: null, observacao: "", utm: rnd() < .6 ? { utm_source: "facebook", utm_medium: "paid", utm_campaign: "Campanha Exemplo" } : {} });
       }
       list.sort(function (a, b) { return a.criado_em < b.criado_em ? 1 : -1; });

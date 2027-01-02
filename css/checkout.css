@@ -236,3 +236,21 @@ input::placeholder { color: #A2A9A3; }
 .ck-err[data-step-err] { font-weight: 600; }
 .ck-f.is-err label { color: var(--err); }
 .ck-f .ck-msg { color: var(--err); font-weight: 600; }
+
+/* ---------- Opções de frete ---------- */
+.ck-fretes__t { margin: 16px 0 8px; font-weight: 700; color: var(--ink); font-size: 15px; }
+.ck-fretes { border: 1.5px solid #E2E6EA; border-radius: 12px; overflow: hidden; background: #fff; }
+.ck-frete { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 16px 16px 16px 18px; cursor: pointer; border-top: 1px solid #E2E6EA; transition: background .15s; }
+.ck-frete:first-child { border-top: 0; }
+.ck-frete input { position: absolute; width: 1px !important; height: 1px !important; opacity: 0; pointer-events: none; }
+.ck-frete__r { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #D5DBE1; background: #fff; }
+.ck-frete__t { min-width: 0; }
+.ck-frete__t b { display: block; color: #1F2329; font-size: 15.5px; line-height: 1.3; }
+.ck-frete__t small { display: block; margin-top: 2px; color: #6B7280; font-size: 14px; line-height: 1.35; }
+.ck-frete strong { color: #1F2329; font-size: 16px; white-space: nowrap; }
+.ck-frete strong.is-free { color: #5CB85C; }
+.ck-frete.is-on { background: #EFF6FF; }
+.ck-frete.is-on::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #4F86F7; }
+.ck-frete.is-on .ck-frete__r { border: 3px solid #4F86F7; box-shadow: inset 0 0 0 3px #fff; background: #4F86F7; }
+.ck-frete input:focus-visible ~ .ck-frete__r { box-shadow: 0 0 0 3px rgba(79,134,247,.35); }
+@media (max-width: 380px) { .ck-frete { gap: 10px; padding: 14px 12px 14px 14px; } .ck-frete__t b { font-size: 14.5px; } .ck-frete strong { font-size: 15px; } }

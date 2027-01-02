@@ -62,11 +62,26 @@
   if (PIXOFF) { var po = $("[data-pix-off]"); po.textContent = PIXOFF + "% OFF"; po.hidden = false; }
   function bumpsSel() { return BUMPS.filter(function (b) { var c = $('input[name="bump"][value="' + b.id + '"]'); return c && c.checked; }); }
   function cents(n) { return Math.round(n * 100) / 100; }
+  /* ---------- Frete ---------- */
+  var FRETES = (L.fretes && L.fretes.length) ? L.fretes : [{ id: "regular", titulo: "Envio Regular", descricao: "", preco: 0 }];
+  $("[data-fretes]").innerHTML = FRETES.map(function (f, i) {
+    return '<label class="ck-frete' + (i ? "" : " is-on") + '"><input type="radio" name="frete" value="' + esc(f.id) + '"' + (i ? "" : " checked") + '><span class="ck-frete__r" aria-hidden="true"></span>' +
+      '<span class="ck-frete__t"><b>' + esc(f.titulo) + "</b><small>" + esc(f.descricao || "") + "</small></span>" +
+      '<strong class="' + (f.preco > 0 ? "" : "is-free") + '">' + (f.preco > 0 ? brl(f.preco) : "Grátis") + "</strong></label>";
+  }).join("");
+  function freteSel() { var c = $('input[name="frete"]:checked'); return FRETES.filter(function (f) { return c && f.id === c.value; })[0] || FRETES[0]; }
+  $$('input[name="frete"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      $$(".ck-frete").forEach(function (l) { l.classList.toggle("is-on", $("input", l).checked); });
+      updateTotals();
+    });
+  });
   function totals() {
     var extras = bumpsSel().reduce(function (t, b) { return t + b.preco; }, 0);
     var sub = cents(kit.preco + extras);
     var off = (metodo() === "pix" && PIXOFF) ? cents(sub * PIXOFF / 100) : 0;
-    return { extras: extras, sub: sub, off: off, total: cents(sub - off) };
+    var fr = freteSel().preco || 0;
+    return { extras: extras, sub: sub, off: off, frete: fr, total: cents(sub - off + fr) };
   }
   function updateTotals() {
     var t = totals();
@@ -74,7 +89,8 @@
     $("[data-sum-extras]").innerHTML = bumpsSel().map(function (b) { return "<div><dt>" + esc(b.titulo) + "</dt><dd>" + brl(b.preco) + "</dd></div>"; }).join("") +
       (t.off ? '<div><dt>Desconto Pix (' + PIXOFF + '%)</dt><dd class="ck-free">− ' + brl(t.off) + "</dd></div>" : "");
     $$("[data-total]").forEach(function (el) { el.textContent = brl(t.total); });
-    renderParcelas(t.sub);
+    var sf = $("[data-sum-frete]"); sf.textContent = t.frete > 0 ? brl(t.frete) : "Grátis"; sf.classList.toggle("ck-free", !(t.frete > 0));
+    renderParcelas(cents(t.sub + t.frete));
   }
 
   /* ---------- Parcelas ---------- */
@@ -95,7 +111,7 @@
     if (!tab && L.checkoutApi && !PARC["p" + valor]) {
       PARC["p" + valor] = 1;
       fetch(L.checkoutApi + "?parcelas=" + valor).then(function (r) { return r.json(); }).then(function (d) {
-        if (d && d.ok && d.parcelas) { PARC[valor] = d.parcelas; if (totals().sub === valor) renderParcelas(valor); }
+        if (d && d.ok && d.parcelas) { PARC[valor] = d.parcelas; var t = totals(); if (cents(t.sub + t.frete) === valor) renderParcelas(valor); }
       }).catch(function () {});
     }
   }
@@ -191,7 +207,7 @@
   function resumo(n) {
     var v = function (id) { return ($("#" + id).value || "").trim(); };
     if (n === 1) return "<b>" + esc(v("nome")) + "</b><br>" + esc(v("email")) + "<br>" + esc(v("tel")) + " · CPF " + esc(v("cpf"));
-    return "<b>" + esc(v("rua") + ", " + v("num")) + "</b>" + (v("comp") ? " · " + esc(v("comp")) : "") + "<br>" + esc(v("bairro") + " · " + v("cidade") + "/" + v("uf")) + " · CEP " + esc(v("cep"));
+    return "<b>" + esc(v("rua") + ", " + v("num")) + "</b>" + (v("comp") ? " · " + esc(v("comp")) : "") + "<br>" + esc(v("bairro") + " · " + v("cidade") + "/" + v("uf")) + " · CEP " + esc(v("cep")) + "<br><b>" + esc(freteSel().titulo) + "</b> · " + (freteSel().preco > 0 ? brl(freteSel().preco) : "Grátis");
   }
   function mostrar(n) {
     STEPS.forEach(function (el) {
@@ -279,6 +295,7 @@
       cliente: { nome: v("nome"), email: v("email"), telefone: dig(v("telefone")), cpf: dig(v("cpf")) },
       endereco: { cep: dig(v("cep")), rua: v("rua"), numero: v("numero"), complemento: v("complemento"), bairro: v("bairro"), cidade: v("cidade"), uf: v("uf") },
       extras: bumpsSel().map(function (b) { return b.id; }),
+      frete: freteSel().id,
       utm: window.adtUtm ? window.adtUtm() : null,
       pagamento: { metodo: m }
     };
@@ -354,11 +371,17 @@
         if (s && s.status === "pago") {
           clearInterval(t); purchase(d);
           $("[data-done-title]").textContent = "Pagamento confirmado!";
-          $("[data-done-txt]").textContent = "Recebemos o seu Pix. Seu pedido será postado no dia seguinte e você receberá o código de rastreio.";
+          $("[data-done-txt]").textContent = "Recebemos o seu Pix. " + entregaMsg();
           $("[data-done-pix]").hidden = true;
         }
       }).catch(function () {});
     }, 5000);
+  }
+  function entregaMsg() {
+    var f = freteSel();
+    if (f.id === "retirada") return "Você escolheu retirar no Galpão em Paracambi: vamos te chamar no WhatsApp com o endereço e o horário assim que o pedido estiver disponível (em até 2 dias úteis).";
+    if (f.id === "expresso") return "Você escolheu o Envio Expresso: seu pedido será entregue em até 24 horas e você receberá o acompanhamento no WhatsApp.";
+    return "Seu pedido será postado no dia seguinte e você receberá o código de rastreio (entrega em 3 a 7 dias úteis).";
   }
   function done(m, d) {
     $(".ck-grid").hidden = true; $(".ck-notice").hidden = true;
@@ -386,7 +409,7 @@
     } else {
       purchase(d);
       $("[data-done-title]").textContent = "Compra confirmada!";
-      $("[data-done-txt]").textContent = "Obrigado! Seu pedido será postado no dia seguinte e você receberá o código de rastreio." + pedido;
+      $("[data-done-txt]").textContent = "Obrigado! " + entregaMsg() + pedido;
     }
     window.scrollTo(0, 0);
   }

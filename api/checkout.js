@@ -21,6 +21,11 @@ const BUMPS = {
   adesivos10: { sku: "ADT-EXTRA10",    nome: "+10 Adesivos Detox", preco: 4990 },
   envio:      { sku: "ADT-ENVIO-PRIO", nome: "Envio Priorizado",   preco: 990 }
 };
+const FRETES = { // centavos — mantenha igual aos fretes do js/config.js
+  regular:  { nome: "Envio Regular (3 a 7 dias úteis)", preco: 0 },
+  retirada: { nome: "Retirada no Galpão - Paracambi",   preco: 0 },
+  expresso: { nome: "Envio Expresso (24 horas)",        preco: 1990 }
+};
 const DESCONTO_PIX = 0; // % — mantenha igual ao descontoPix do js/config.js
 const dig = (v) => String(v || "").replace(/\D/g, "");
 const reais = (c) => Math.round(c) / 100;
@@ -61,7 +66,8 @@ module.exports = async function handler(req, res) {
       .map((i) => ({ sku: i.sku, name: i.nome, quantity: 1, unit_value: i.preco, type: "physical" }));
     const subtotal = itens.reduce((t, i) => t + i.unit_value, 0);
     const desconto = metodo === "pix" ? Math.round(subtotal * DESCONTO_PIX / 100) : 0;
-    const total = subtotal - desconto;
+    const freteId = FRETES[body.frete] ? body.frete : "regular", frete = FRETES[freteId].preco;
+    const total = subtotal - desconto + frete;
     const partes = String(c.nome).trim().split(/\s+/);
     const first = partes[0], last = partes.slice(1).join(" ") || partes[0];
     const ipOk = /^[0-9a-f.:]{3,45}$/i.test(body.ip || "");
@@ -72,6 +78,7 @@ module.exports = async function handler(req, res) {
     fase = "banco";
     const row = await db.criarPedido({
       status: "iniciado", metodo, kit: kitId, extras: extrasIds, subtotal: reais(subtotal), desconto: reais(desconto), total: reais(total),
+      frete: freteId, frete_valor: reais(frete),
       nome: String(c.nome).trim(), email: String(c.email).trim(), telefone: fone, cpf,
       cep, rua: a.rua, numero: a.numero, complemento: a.complemento || null, bairro: a.bairro, cidade: a.cidade, uf: a.uf,
       utm
@@ -93,8 +100,8 @@ module.exports = async function handler(req, res) {
     /* 2) Pedido (frete grátis) */
     fase = "pedido";
     const ord = await appmax.post("/v1/orders", {
-      customer_id: customerId, products_value: subtotal, discount_value: desconto, shipping_value: 0,
-      products: itens, metadata: { pedido_id: pedidoId || "" }
+      customer_id: customerId, products_value: subtotal, discount_value: desconto, shipping_value: frete,
+      products: itens, metadata: { pedido_id: pedidoId || "", frete: FRETES[freteId].nome }
     }, chave + "order");
     const orderId = (ord.order && ord.order.id) || ord.order_id || ord.id;
     if (!orderId) throw Object.assign(new Error("Pedido não criado"), { appmax: true });

@@ -44,7 +44,7 @@
       </label>
       <dl class="ck-lines">
         <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
-        <div><dt>Frete</dt><dd class="ck-free">Grátis hoje</dd></div>
+        <div><dt>Frete</dt><dd class="ck-free" data-sum-frete>Grátis</dd></div>
         <div data-sum-extras></div>
         <div class="ck-lines__total"><dt>Total</dt><dd data-total></dd></div>
       </dl>
@@ -91,11 +91,8 @@
           <div class="ck-f"><label for="cidade">Cidade</label><input id="cidade" name="cidade" autocomplete="address-level2" required></div>
           <div class="ck-f"><label for="uf">Estado</label><select id="uf" name="uf" autocomplete="address-level1" required><option value="">UF</option></select></div>
         </div>
-        <div class="ck-ship">
-          <span class="ck-radio is-on" aria-hidden="true"></span>
-          <span><b>Frete grátis apenas hoje</b><small>Postado no dia seguinte à compra, com código de rastreio</small></span>
-          <strong>Grátis</strong>
-        </div>
+        <p class="ck-fretes__t">Forma de entrega</p>
+        <div class="ck-fretes" role="radiogroup" aria-label="Forma de entrega" data-fretes></div>
       </div>
         <button type="button" class="ck-btn ck-btn--next" data-next="2">Continuar para o pagamento<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <p class="ck-err" data-step-err role="alert" hidden></p>

@@ -228,3 +228,5 @@ button { font: inherit; }
 @media (max-width: 620px) { .pn-bars.is-dense .pn-bar:nth-child(3n+1) span { display: none; } .pn-bars.is-dense .pn-bar:nth-child(5n+1) span { display: block; } }
 .pn-dr__act a.pn-btn { text-decoration: none; }
 .pn-comp { background: #FFF1C2; color: #7A4E0E; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+.pn-tag--ret { background: #E8F1FB; color: #1D4ED8; }
+.pn-tag--exp { background: #FDECEC; color: #B91C1C; }

@@ -82,6 +82,13 @@ window.LOJA = {
   //  descontoPix -> % de desconto no Pix (ex.: 5). 0 = sem desconto e sem selo "% OFF".
   descontoPix: 0,
   //  bumps -> ofertas extras "Adicione ao seu pedido" no checkout (preço somado ao total).
+  //  fretes -> opções de entrega no checkout (o 1º vem marcado). Preço 0 = Grátis.
+  //  Os valores também ficam em api/checkout.js (o servidor confere o preço).
+  fretes: [
+    { id: "regular",  titulo: "Envio Regular - Prazo de 3 a 7 dias", descricao: "Entrega em 3 a 7 dias úteis",    preco: 0 },
+    { id: "retirada", titulo: "Retire no Galpão - Paracambi",         descricao: "Disponível em até 2 dias úteis", preco: 0 },
+    { id: "expresso", titulo: "Envio Expresso - Prazo de 24 Horas",   descricao: "Entrega em até 24 horas",        preco: 19.90 }
+  ],
   bumps: [
     { id: "adesivos10", titulo: "Leve +10 Adesivos", descricao: "Mais 10 noites de uso com preço exclusivo", preco: 49.90, selo: "Oferta exclusiva" },
     { id: "envio",      titulo: "Envio Priorizado",  descricao: "Ganhe prioridade na separação e no envio do pedido", preco: 9.90, selo: "Mais agilidade" }
