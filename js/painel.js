@@ -9,7 +9,7 @@
   var TZ = "America/Sao_Paulo";
   var KITS = { kit5: "Kit 5 Adesivos", kit10: "Kit 10 Adesivos", kit20: "Kit 20 Adesivos", kit30: "Kit 30 Adesivos" };
   var KIT_ORD = ["kit5", "kit10", "kit20", "kit30"];
-  var FRETES = { regular: "Envio Regular (3 a 7 dias)", retirada: "Retirada no Galpão - Paracambi", expresso: "Envio Expresso (24 horas)" };
+  var FRETES = { regular: "Envio Regular (3 a 7 dias)", retirada: "Retirada no Galpão - Nova Iguaçu", expresso: "Envio Expresso (24 horas)" };
   var freteTxt = function (p) { return (FRETES[p.frete] || FRETES.regular) + " · " + (+p.frete_valor ? brl(p.frete_valor) : "Grátis"); };
   var BUMPS = { adesivos10: "+10 Adesivos", envio: "Envio Priorizado" };
   var ST = { pago: "Pago", aguardando_pagamento: "Aguardando", em_analise: "Em análise", iniciado: "Não finalizado", recusado: "Recusado", cancelado: "Cancelado", estornado: "Estornado" };

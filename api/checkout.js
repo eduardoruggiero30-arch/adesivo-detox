@@ -23,7 +23,7 @@ const BUMPS = {
 };
 const FRETES = { // centavos — mantenha igual aos fretes do js/config.js
   regular:  { nome: "Envio Regular (3 a 7 dias úteis)", preco: 0 },
-  retirada: { nome: "Retirada no Galpão - Paracambi",   preco: 0 },
+  retirada: { nome: "Retirada no Galpão - Nova Iguaçu",   preco: 0 },
   expresso: { nome: "Envio Expresso (24 horas)",        preco: 1990 }
 };
 const DESCONTO_PIX = 0; // % — mantenha igual ao descontoPix do js/config.js

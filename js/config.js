@@ -86,7 +86,7 @@ window.LOJA = {
   //  Os valores também ficam em api/checkout.js (o servidor confere o preço).
   fretes: [
     { id: "regular",  titulo: "Envio Regular - Prazo de 3 a 7 dias", descricao: "Entrega em 3 a 7 dias úteis",    preco: 0 },
-    { id: "retirada", titulo: "Retire no Galpão - Paracambi",         descricao: "Disponível em até 2 dias úteis", preco: 0 },
+    { id: "retirada", titulo: "Retire no Galpão - Nova Iguaçu",         descricao: "Disponível em até 2 dias úteis", preco: 0 },
     { id: "expresso", titulo: "Envio Expresso - Prazo de 24 Horas",   descricao: "Entrega em até 24 horas",        preco: 19.90 }
   ],
   bumps: [

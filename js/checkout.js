@@ -379,7 +379,7 @@
   }
   function entregaMsg() {
     var f = freteSel();
-    if (f.id === "retirada") return "Você escolheu retirar no Galpão em Paracambi: vamos te chamar no WhatsApp com o endereço e o horário assim que o pedido estiver disponível (em até 2 dias úteis).";
+    if (f.id === "retirada") return "Você escolheu retirar no Galpão em Nova Iguaçu: vamos te chamar no WhatsApp com o endereço e o horário assim que o pedido estiver disponível (em até 2 dias úteis).";
     if (f.id === "expresso") return "Você escolheu o Envio Expresso: seu pedido será entregue em até 24 horas e você receberá o acompanhamento no WhatsApp.";
     return "Seu pedido será postado no dia seguinte e você receberá o código de rastreio (entrega em 3 a 7 dias úteis).";
   }
